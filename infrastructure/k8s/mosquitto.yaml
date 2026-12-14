@@ -5,6 +5,7 @@ metadata:
   name: mosquitto-config
 data:
   mosquitto.conf: |
+    # TODO(Feature 22): the broker is open (anonymous). Local dev only; add auth/TLS there.
     listener 1883
     allow_anonymous true
 ---
@@ -38,16 +39,19 @@ spec:
               port: 1883
             initialDelaySeconds: 3
             periodSeconds: 5
+            timeoutSeconds: 3
           livenessProbe:
             tcpSocket:
               port: 1883
             initialDelaySeconds: 10
             periodSeconds: 10
+            timeoutSeconds: 3
           resources:
             requests:
               cpu: 25m
               memory: 32Mi
             limits:
+              cpu: 250m
               memory: 64Mi
       volumes:
         - name: config
